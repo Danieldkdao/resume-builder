@@ -16,8 +16,8 @@ import { FaStar, FaArrowRight, FaAddressBook } from "react-icons/fa6";
 import { SiLinkedin, SiYoutube, SiDribbble, SiX } from "react-icons/si";
 import { IoVideocamOutline } from "react-icons/io5";
 import { FiZap } from "react-icons/fi";
-import Features from "@/components/features";
-import MarqueeComponent from "@/components/marquee";
+import Features from "@/components/home/features";
+import MarqueeComponent from "@/components/home/marquee";
 
 const navbarLinks = [
   {

@@ -9,13 +9,20 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@arcjet/ip": "^1.0.0-beta.15",
+    "@arcjet/next": "^1.0.0-beta.15",
+    "@hookform/resolvers": "^5.2.2",
     "better-auth": "^1.4.5",
+    "mongodb": "^7.0.0",
     "mongoose": "^9.0.1",
     "next": "16.0.7",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-fast-marquee": "^1.6.5",
-    "react-icons": "^5.5.0"
+    "react-hook-form": "^7.68.0",
+    "react-hot-toast": "^2.6.0",
+    "react-icons": "^5.5.0",
+    "zod": "^4.1.13"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
