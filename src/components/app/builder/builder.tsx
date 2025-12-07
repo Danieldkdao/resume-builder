@@ -80,7 +80,7 @@ const Builder = () => {
 
 
   return (
-    <div className="lg:grid lg:grid-cols-12 gap-8 w-full">
+    <div className="lg:grid lg:grid-cols-12 items-start gap-8 w-full">
       <ResumeEditor />
       <Resume />
     </div>

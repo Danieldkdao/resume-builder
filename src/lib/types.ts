@@ -33,7 +33,7 @@ export type Experience = {
   endDate: string;
   description: string;
   isCurrent: boolean;
-  _id: string;
+  _id?: string;
 }
 
 export type Education = {
@@ -42,14 +42,14 @@ export type Education = {
   field: string;
   graduationDate: string;
   gpa: string;
-  _id: string;
+  _id?: string;
 }
 
 export type Project = {
   name: string;
   type: string;
   description: string;
-  _id: string;
+  _id?: string;
 }
 
 export type Template = "minimal-image" | "classic" | "modern" | "minimal";

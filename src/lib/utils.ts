@@ -1,18 +1,50 @@
+import type { AccentColor, Template } from "./types";
+
 export const formatDate = (date?: Date | string | null) => {
   if (!date) return "";
+  const parseAsUtc = (year: number, month: number, day = 1) =>
+    new Date(Date.UTC(year, month, day));
+
   if (typeof date === "string") {
-    if (date.toLowerCase() === "present") return "Present";
+    const lower = date.toLowerCase();
+    if (lower === "present") return "Present";
+
+    const yyyyMm = /^(\d{4})-(\d{2})$/;
+    const match = date.match(yyyyMm);
+    if (match) {
+      const [, y, m] = match;
+      const parsed = parseAsUtc(Number(y), Number(m) - 1);
+      return parsed.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        timeZone: "UTC",
+      });
+    }
+
     const parsed = new Date(date);
     return Number.isNaN(parsed.getTime())
       ? date
-      : parsed.toLocaleDateString("en-US", { year: "numeric", month: "short" });
+      : parsed.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          timeZone: "UTC",
+        });
   }
+
   return Number.isNaN(date.getTime())
     ? ""
-    : date.toLocaleDateString("en-US", { year: "numeric", month: "short" });
+    : date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        timeZone: "UTC",
+      });
 };
 
-export const templates = [
+export const templates: {
+  name: string;
+  value: Template;
+  description: string;
+}[] = [
   {
     name: "Classic",
     value: "classic",
@@ -37,7 +69,10 @@ export const templates = [
   },
 ];
 
-export const accentColors = [
+export const accentColors: {
+  name: string;
+  value: AccentColor;
+}[] = [
   { name: "Blue", value: "#3B82F6" },
   { name: "Indigo", value: "#6366F1" },
   { name: "Purple", value: "#8B5CF6" },
