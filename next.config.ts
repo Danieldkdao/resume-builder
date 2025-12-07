@@ -6,14 +6,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**.googleusercontent.com",
-      },
-      {
-        protocol: "http",
-        hostname: "**.googleusercontent.com",
-      },
-      {
-        protocol: "https",
         hostname: "**.githubusercontent.com",
       },
       {

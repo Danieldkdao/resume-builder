@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import { FaUser, FaEnvelope, FaLock, FaGithub } from "react-icons/fa6";
+import { LuGithub, LuLock, LuMail, LuUser } from "react-icons/lu";
 import z from "zod";
 
 const SignUpSchema = z.object({
@@ -86,7 +86,7 @@ const SignUpPage = () => {
               : "cursor-pointer hover:bg-green-500/80"
           } transition flex items-center gap-2 justify-center`}
         >
-          <FaGithub />
+          <LuGithub />
           {attempting ? (
             <LoadingSpinner
               color="border-white"
@@ -108,7 +108,7 @@ const SignUpPage = () => {
         >
           <div>
             <div className="flex gap-2 items-center border border-gray-300 py-3 px-5 rounded-full">
-              <FaUser />
+              <LuUser />
               <input
                 {...register("name")}
                 type="text"
@@ -124,7 +124,7 @@ const SignUpPage = () => {
           )}
           <div>
             <div className="flex gap-2 items-center border border-gray-300 py-3 px-5 rounded-full">
-              <FaEnvelope />
+              <LuMail />
               <input
                 {...register("email")}
                 type="text"
@@ -140,7 +140,7 @@ const SignUpPage = () => {
           </div>
           <div>
             <div className="flex gap-2 items-center border border-gray-300 py-3 px-5 rounded-full">
-              <FaLock />
+              <LuLock />
               <input
                 {...register("password")}
                 type="password"

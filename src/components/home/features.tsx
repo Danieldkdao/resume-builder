@@ -1,23 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { FaKey, FaPenToSquare, FaDownload } from "react-icons/fa6";
+import { LuDownload, LuKey, LuSquarePen } from "react-icons/lu";
 
 const featuresList = [
   {
-    icon: <FaKey size={20} className="text-indigo-600" />,
+    icon: <LuKey size={20} className="text-indigo-600" />,
     title: "Real-Time Analytics",
     text: "Get instant insights into your finances with live dashboards.",
     activeClasses: "border-indigo-600 bg-indigo-50",
   },
   {
-    icon: <FaPenToSquare size={20} className="text-green-600" />,
+    icon: <LuSquarePen size={20} className="text-green-600" />,
     title: "Bank-Grade Security",
     text: "End-to-end encryption, 2FA, compliance with GDPR standards.",
     activeClasses: "border-green-600 bg-green-50",
   },
   {
-    icon: <FaDownload size={20} className="text-orange-600" />,
+    icon: <LuDownload size={20} className="text-orange-600" />,
     title: "Customizable Reports",
     text: "Export professional, audit-ready financial reports for tax or internal review.",
     activeClasses: "border-orange-600 bg-orange-50",

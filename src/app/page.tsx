@@ -12,10 +12,17 @@ import Huawei from "@/../public/huawei.svg";
 import Walmart from "@/../public/walmart.svg";
 import GroupImage from "@/../public/group-image-1.png";
 import Link from "next/link";
-import { FaStar, FaArrowRight, FaAddressBook } from "react-icons/fa6";
-import { SiLinkedin, SiYoutube, SiDribbble, SiX } from "react-icons/si";
-import { IoVideocamOutline } from "react-icons/io5";
-import { FiZap } from "react-icons/fi";
+import {
+  LuArrowRight,
+  LuBookUser,
+  LuDribbble,
+  LuLinkedin,
+  LuStar,
+  LuTwitter,
+  LuVideo,
+  LuYoutube,
+  LuZap,
+} from "react-icons/lu";
 import Features from "@/components/home/features";
 import MarqueeComponent from "@/components/home/marquee";
 
@@ -90,7 +97,7 @@ export default function Home() {
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((item) => {
                   return (
-                    <FaStar size={15} className="text-green-600" key={item} />
+                    <LuStar size={15} className="text-green-600" key={item} />
                   );
                 })}
               </div>
@@ -112,11 +119,11 @@ export default function Home() {
             <Link href="/auth/sign-up">
               <button className="py-3 rounded-full px-10 bg-green-500 hover:bg-green-600 border-2 border-white ring-1 ring-green-500 text-white transition cursor-pointer flex items-center gap-2">
                 Get started
-                <FaArrowRight />
+                <LuArrowRight />
               </button>
             </Link>
             <button className="py-3 rounded-full px-10 hover:bg-green-50 transition cursor-pointer border border-gray-600 text-gray-600 flex items-center gap-2">
-              <IoVideocamOutline size={20} />
+              <LuVideo size={20} />
               Try demo
             </button>
           </div>
@@ -141,7 +148,7 @@ export default function Home() {
         <div id="#features" className="flex flex-col items-center gap-10">
           <div className="flex flex-col items-center gap-6">
             <div className="text-green-600 flex items-center gap-2 rounded-full py-1.5 px-8 bg-green-100">
-              <FiZap />
+              <LuZap />
               <p className="">Simple Process</p>
             </div>
             <h1 className="text-4xl font-medium text-center text-gray-600">
@@ -160,7 +167,7 @@ export default function Home() {
         <div id="#testimonials" className="flex flex-col items-center gap-10">
           <div className="flex flex-col items-center gap-6">
             <div className="text-green-600 flex items-center gap-2 rounded-full py-1.5 px-8 bg-green-100">
-              <FaAddressBook />
+              <LuBookUser />
               <p className="">Testimonials</p>
             </div>
             <h1 className="text-4xl font-medium text-center text-gray-600">
@@ -187,7 +194,7 @@ export default function Home() {
               className="flex items-center gap-2 rounded py-3 px-8 bg-green-600 hover:bg-green-700 transition text-white"
             >
               <span>Get Started</span>
-              <FaArrowRight />
+              <LuArrowRight />
             </Link>
           </div>
         </div>
@@ -255,22 +262,22 @@ export default function Home() {
                 href="https://dribbble.com/"
                 className="hover:text-green-500"
               >
-                <SiDribbble size={20} />
+                <LuDribbble size={20} />
               </Link>
               <Link
                 href="https://www.linkedin.com/company/"
                 className="hover:text-green-500"
               >
-                <SiLinkedin size={20} />
+                <LuLinkedin size={20} />
               </Link>
               <Link href="https://x.com/" className="hover:text-green-500">
-                <SiX size={20} />
+                <LuTwitter size={20} />
               </Link>
               <Link
                 href="https://www.youtube.com/"
                 className="hover:text-green-500"
               >
-                <SiYoutube size={20} />
+                <LuYoutube size={20} />
               </Link>
             </div>
             <p className="text-right text-gray-600 text-sm">
