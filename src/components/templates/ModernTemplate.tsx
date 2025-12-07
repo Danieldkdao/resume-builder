@@ -1,20 +1,18 @@
-import type { AccentColor, Resume } from "@/lib/types";
+import type { Resume } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { LuGlobe, LuLinkedin, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 
 const ModernTemplate = ({
   data,
-  accentColor,
 }: {
   data: Resume;
-  accentColor: AccentColor;
 }) => {
   return (
     <div className="max-w-4xl mx-auto bg-white text-gray-800">
       {/* Header */}
       <header
         className="p-8 text-white"
-        style={{ backgroundColor: accentColor }}
+        style={{ backgroundColor: data.accentColor }}
       >
         <h1 className="text-4xl font-light mb-3">
           {data.personalInfo.fullName || "Your Name"}
@@ -99,7 +97,7 @@ const ModernTemplate = ({
                       <h3 className="text-xl font-medium text-gray-900">
                         {exp.position}
                       </h3>
-                      <p className="font-medium" style={{ color: accentColor }}>
+                      <p className="font-medium" style={{ color: data.accentColor }}>
                         {exp.company}
                       </p>
                     </div>
@@ -131,7 +129,7 @@ const ModernTemplate = ({
                 <div
                   key={index}
                   className="relative pl-6 border-l border-gray-200"
-                  style={{ borderLeftColor: accentColor }}
+                  style={{ borderLeftColor: data.accentColor }}
                 >
                   <div className="flex justify-between items-start">
                     <div>
@@ -165,7 +163,7 @@ const ModernTemplate = ({
                     <h3 className="font-semibold text-gray-900">
                       {edu.degree} {edu.field && `in ${edu.field}`}
                     </h3>
-                    <p style={{ color: accentColor }}>{edu.institution}</p>
+                    <p style={{ color: data.accentColor }}>{edu.institution}</p>
                     <div className="flex justify-between items-center text-sm text-gray-600">
                       <span>{formatDate(edu.graduationDate)}</span>
                       {edu.gpa && <span>GPA: {edu.gpa}</span>}
@@ -188,7 +186,7 @@ const ModernTemplate = ({
                   <span
                     key={index}
                     className="px-3 py-1 text-sm text-white rounded-full"
-                    style={{ backgroundColor: accentColor }}
+                    style={{ backgroundColor: data.accentColor }}
                   >
                     {skill}
                   </span>

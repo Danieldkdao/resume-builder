@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 
 const AppLayout = async ({ children }: { children: ReactNode }) => {
   return (
-    <div className="flex flex-col items-center gap-8 bg-gray-50 h-screen w-full">
+    <div className="flex flex-col items-center bg-gray-50 overflow-auto h-screen w-full">
       <AppHeader />
-      <div className="container">
+      <div className="container py-8 px-4 lg:px-0">
         {children}
       </div>
     </div>

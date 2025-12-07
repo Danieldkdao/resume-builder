@@ -1,13 +1,11 @@
-import type { AccentColor, Resume } from "@/lib/types";
+import type { Resume } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 
 const MinimalImageTemplate = ({
   data,
-  accentColor,
 }: {
   data: Resume;
-  accentColor: AccentColor;
 }) => {
   return (
     <div className="max-w-5xl mx-auto bg-white text-zinc-800">
@@ -20,7 +18,7 @@ const MinimalImageTemplate = ({
                 src={data.personalInfo.image}
                 alt="Profile"
                 className="w-32 h-32 object-cover rounded-full mx-auto"
-                style={{ background: accentColor + "70" }}
+                style={{ background: data.accentColor + "70" }}
               />
             </div>
           ) : null}
@@ -46,19 +44,19 @@ const MinimalImageTemplate = ({
             <div className="space-y-2 text-sm">
               {data.personalInfo.phone && (
                 <div className="flex items-center gap-2">
-                  <LuPhone size={14} style={{ color: accentColor }} />
+                  <LuPhone size={14} style={{ color: data.accentColor }} />
                   <span>{data.personalInfo.phone}</span>
                 </div>
               )}
               {data.personalInfo.email && (
                 <div className="flex items-center gap-2">
-                  <LuMail size={14} style={{ color: accentColor }} />
+                  <LuMail size={14} style={{ color: data.accentColor }} />
                   <span>{data.personalInfo.email}</span>
                 </div>
               )}
               {data.personalInfo.location && (
                 <div className="flex items-center gap-2">
-                  <LuMapPin size={14} style={{ color: accentColor }} />
+                  <LuMapPin size={14} style={{ color: data.accentColor }} />
                   <span>{data.personalInfo.location}</span>
                 </div>
               )}
@@ -107,7 +105,7 @@ const MinimalImageTemplate = ({
             <section className="mb-8">
               <h2
                 className="text-sm font-semibold tracking-widest mb-3"
-                style={{ color: accentColor }}
+                style={{ color: data.accentColor }}
               >
                 SUMMARY
               </h2>
@@ -122,7 +120,7 @@ const MinimalImageTemplate = ({
             <section>
               <h2
                 className="text-sm font-semibold tracking-widest mb-4"
-                style={{ color: accentColor }}
+                style={{ color: data.accentColor }}
               >
                 EXPERIENCE
               </h2>
@@ -138,7 +136,7 @@ const MinimalImageTemplate = ({
                         {exp.isCurrent ? "Present" : formatDate(exp.endDate)}
                       </span>
                     </div>
-                    <p className="text-sm mb-2" style={{ color: accentColor }}>
+                    <p className="text-sm mb-2" style={{ color: data.accentColor }}>
                       {exp.company}
                     </p>
                     {exp.description && (
@@ -159,7 +157,7 @@ const MinimalImageTemplate = ({
             <section>
               <h2
                 className="text-sm uppercase tracking-widest font-semibold"
-                style={{ color: accentColor }}
+                style={{ color: data.accentColor }}
               >
                 PROJECTS
               </h2>
@@ -169,7 +167,7 @@ const MinimalImageTemplate = ({
                     <h3 className="text-md font-medium text-zinc-800 mt-3">
                       {project.name}
                     </h3>
-                    <p className="text-sm mb-1" style={{ color: accentColor }}>
+                    <p className="text-sm mb-1" style={{ color: data.accentColor }}>
                       {project.type}
                     </p>
                     {project.description && (

@@ -1,12 +1,10 @@
-import type { AccentColor, Resume } from "@/lib/types";
+import type { Resume } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
 const MinimalTemplate = ({
   data,
-  accentColor,
 }: {
   data: Resume;
-  accentColor: AccentColor;
 }) => {
   return (
     <div className="max-w-4xl mx-auto p-8 bg-white text-gray-900 font-light">
@@ -43,7 +41,7 @@ const MinimalTemplate = ({
         <section className="mb-10">
           <h2
             className="text-sm uppercase tracking-widest mb-6 font-medium"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             Experience
           </h2>
@@ -75,7 +73,7 @@ const MinimalTemplate = ({
         <section className="mb-10">
           <h2
             className="text-sm uppercase tracking-widest mb-6 font-medium"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             Projects
           </h2>
@@ -99,7 +97,7 @@ const MinimalTemplate = ({
         <section className="mb-10">
           <h2
             className="text-sm uppercase tracking-widest mb-6 font-medium"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             Education
           </h2>
@@ -130,7 +128,7 @@ const MinimalTemplate = ({
         <section>
           <h2
             className="text-sm uppercase tracking-widest mb-6 font-medium"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             Skills
           </h2>

@@ -1,22 +1,20 @@
-import type { AccentColor, Resume } from "@/lib/types";
+import type { Resume } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { LuGlobe, LuLinkedin, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 
 const ClassicTemplate = ({
   data,
-  accentColor,
 }: {
   data: Resume;
-  accentColor: AccentColor;
 }) => {
   return (
-    <div className="max-w-4xl mx-auto p-8 bg-white text-gray-800 leading-relaxed">
+    <div className="max-w-4xl mx-auto p-8 bg-white border border-gray-200 text-gray-800 leading-relaxed">
       {/* Header */}
       <header
         className="text-center mb-8 pb-6 border-b-2"
-        style={{ borderColor: accentColor }}
+        style={{ borderColor: data.accentColor }}
       >
-        <h1 className="text-3xl font-bold mb-2" style={{ color: accentColor }}>
+        <h1 className="text-3xl font-bold mb-2" style={{ color: data.accentColor }}>
           {data.personalInfo.fullName || "Your Name"}
         </h1>
 
@@ -59,7 +57,7 @@ const ClassicTemplate = ({
         <section className="mb-6">
           <h2
             className="text-xl font-semibold mb-3"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             PROFESSIONAL SUMMARY
           </h2>
@@ -74,7 +72,7 @@ const ClassicTemplate = ({
         <section className="mb-6">
           <h2
             className="text-xl font-semibold mb-4"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             PROFESSIONAL EXPERIENCE
           </h2>
@@ -84,7 +82,7 @@ const ClassicTemplate = ({
               <div
                 key={index}
                 className="border-l-3 pl-4"
-                style={{ borderColor: accentColor }}
+                style={{ borderColor: data.accentColor }}
               >
                 <div className="flex justify-between items-start mb-2">
                   <div>
@@ -116,7 +114,7 @@ const ClassicTemplate = ({
         <section className="mb-6">
           <h2
             className="text-xl font-semibold mb-4"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             PROJECTS
           </h2>
@@ -142,7 +140,7 @@ const ClassicTemplate = ({
         <section className="mb-6">
           <h2
             className="text-xl font-semibold mb-4"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             EDUCATION
           </h2>
@@ -173,7 +171,7 @@ const ClassicTemplate = ({
         <section className="mb-6">
           <h2
             className="text-xl font-semibold mb-4"
-            style={{ color: accentColor }}
+            style={{ color: data.accentColor }}
           >
             CORE SKILLS
           </h2>

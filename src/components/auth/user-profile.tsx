@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { LuCircleUserRound } from "react-icons/lu";
+import { connectDB } from "@/db/db";
 
 const getUserSession = async (headers: Headers) => {
   "use cache";
@@ -12,6 +13,7 @@ const getUserSession = async (headers: Headers) => {
 };
 
 const UserProfile = async () => {
+  await connectDB();
   const h = await headers();
   const session = await getUserSession(h);
   if (!session) return;
