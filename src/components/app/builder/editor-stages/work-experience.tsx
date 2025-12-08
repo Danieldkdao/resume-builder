@@ -147,7 +147,7 @@ const WorkExperience3 = () => {
                   <input
                     type="month"
                     disabled={item.isCurrent}
-                    value={item.endDate}
+                    value={item.endDate || ""}
                     onChange={(e) =>
                       setResumeData((prev) => {
                         if (prev) {

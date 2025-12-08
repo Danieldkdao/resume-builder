@@ -28,6 +28,7 @@ const ExperienceSchema = new Schema<Experience>({
   company: { type: String },
   position: { type: String },
   startDate: { type: String },
+  endDate: { type: String },
   description: { type: String },
   isCurrent: { type: Boolean, required: true },
 });

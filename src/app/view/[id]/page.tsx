@@ -16,10 +16,12 @@ const LoadingState = () => {
 
 const Page = ({ params }: { params: Promise<{ id: string }> }) => {
   return (
-    <div className="h-screen w-full bg-gray-50 flex justify-center overflow-auto py-8">
-      <Suspense fallback={<LoadingState />}>
-        <ViewMain params={params} />
-      </Suspense>
+    <div className="min-h-screen w-full bg-gray-50 overflow-auto">
+      <div className="flex justify-center py-8">
+        <Suspense fallback={<LoadingState />}>
+          <ViewMain params={params} />
+        </Suspense>
+      </div>
     </div>
   );
 };

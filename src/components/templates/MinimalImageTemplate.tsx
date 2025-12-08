@@ -1,5 +1,6 @@
 import type { Resume } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
+import type { JSX } from "react";
 import { LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 
 const MinimalImageTemplate = ({
@@ -7,6 +8,19 @@ const MinimalImageTemplate = ({
 }: {
   data: Resume;
 }) => {
+  const renderContactItem = (icon: JSX.Element, value: string) => (
+    <div className="flex items-center gap-2">
+      <span
+        aria-hidden
+        className="grid h-4 w-4 place-items-center shrink-0"
+        style={{ color: data.accentColor }}
+      >
+        {icon}
+      </span>
+      <span>{value}</span>
+    </div>
+  );
+
   return (
     <div className="max-w-5xl mx-auto bg-white text-zinc-800">
       <div className="grid grid-cols-3">
@@ -43,22 +57,22 @@ const MinimalImageTemplate = ({
             </h2>
             <div className="space-y-2 text-sm">
               {data.personalInfo.phone && (
-                <div className="flex items-center gap-2">
-                  <LuPhone size={14} style={{ color: data.accentColor }} />
-                  <span>{data.personalInfo.phone}</span>
-                </div>
+                renderContactItem(
+                  <LuPhone size={14} />,
+                  data.personalInfo.phone
+                )
               )}
               {data.personalInfo.email && (
-                <div className="flex items-center gap-2">
-                  <LuMail size={14} style={{ color: data.accentColor }} />
-                  <span>{data.personalInfo.email}</span>
-                </div>
+                renderContactItem(
+                  <LuMail size={14} />,
+                  data.personalInfo.email
+                )
               )}
               {data.personalInfo.location && (
-                <div className="flex items-center gap-2">
-                  <LuMapPin size={14} style={{ color: data.accentColor }} />
-                  <span>{data.personalInfo.location}</span>
-                </div>
+                renderContactItem(
+                  <LuMapPin size={14} />,
+                  data.personalInfo.location
+                )
               )}
             </div>
           </section>
@@ -141,9 +155,10 @@ const MinimalImageTemplate = ({
                     </p>
                     {exp.description && (
                       <ul className="list-disc list-inside text-sm text-zinc-700 leading-relaxed space-y-1">
-                        {exp.description.split("\n").map((line, i) => (
-                          <li key={i}>{line}</li>
-                        ))}
+                        {exp.description.split("\n").map((line, i) => {
+                          if(!line.trim()) return;
+                          return <li key={i}>{line}</li>
+                        })}
                       </ul>
                     )}
                   </div>
@@ -172,9 +187,10 @@ const MinimalImageTemplate = ({
                     </p>
                     {project.description && (
                       <ul className="list-disc list-inside text-sm text-zinc-700  space-y-1">
-                        {project.description.split("\n").map((line, i) => (
-                          <li key={i}>{line}</li>
-                        ))}
+                        {project.description.split("\n").map((line, i) => {
+                          if(!line.trim()) return;
+                          return <li key={i}>{line}</li>
+                        })}
                       </ul>
                     )}
                   </div>
