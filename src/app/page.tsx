@@ -17,19 +17,22 @@ import {
   LuBookUser,
   LuDribbble,
   LuLinkedin,
-  LuStar,
   LuTwitter,
   LuVideo,
   LuYoutube,
   LuZap,
 } from "react-icons/lu";
+import { FaStar } from "react-icons/fa6";
 import Features from "@/components/home/features";
 import MarqueeComponent from "@/components/home/marquee";
+import SessionCondition from "@/components/general/session-condition";
+import { Suspense } from "react";
+import ResponsiveNavbarLinks from "@/components/home/responsive-navbar-links";
 
 const navbarLinks = [
   {
     text: "Home",
-    path: "/#",
+    path: "/#home",
   },
   {
     text: "Features",
@@ -51,34 +54,73 @@ const leadingBrands = [Instagram, Framer, Microsoft, Huawei, Walmart];
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center gap-32">
-      <div className="container flex flex-col gap-28">
-        <div id="#" className="flex items-center justify-between py-4">
+    <div className="flex flex-col items-center gap-20 lg:gap-32 px-4 md:px-0">
+      <div className="container flex flex-col gap-16 lg:gap-28">
+        <div
+          id="home"
+          className="flex flex-row items-center justify-between py-4"
+        >
           <Image src={Logo} alt="Resume Builder Logo" width={140} />
-          <div className="flex items-center gap-4">
-            {navbarLinks.map((item, index) => {
-              return (
-                <Link href={item.path} key={index} className="text-gray-700">
-                  {item.text}
-                </Link>
-              );
-            })}
-          </div>
-          <div className="flex gap-2">
-            <Link href="/auth/sign-up">
-              <button className="py-2 px-6 rounded-full bg-green-500 text-white hover:bg-green-600 cursor-pointer transition">
-                Get started
-              </button>
-            </Link>
-            <Link href="/auth/login">
-              <button className="py-2 px-6 rounded-full border border-gray-700 text-gray-700 hover:bg-gray-50 cursor-pointer transition">
-                Login
-              </button>
-            </Link>
+          <div className="flex items-center md:flex-row-reverse md:justify-evenly gap-2 md:flex-1">
+            <Suspense
+              fallback={
+                <div className="flex gap-2 w-full justify-end md:w-auto">
+                  <div className="h-10 w-28 rounded-full bg-gray-200 animate-pulse" />
+                  <div className="h-10 w-24 rounded-full bg-gray-200 animate-pulse" />
+                </div>
+              }
+            >
+              <SessionCondition
+                alternate={
+                  <div className="flex items-center gap-2 w-full md:w-auto">
+                    <Link href="/app" className="hidden sm:inline-flex">
+                      <button className="py-2 px-6 rounded-full bg-green-500 text-white hover:bg-green-600 cursor-pointer transition">
+                        Dashboard
+                      </button>
+                    </Link>
+                    <Link href="/app" className="sm:hidden inline-flex">
+                      <button className="h-10 w-10 flex items-center justify-center rounded-full bg-green-500 text-white hover:bg-green-600 cursor-pointer transition">
+                        <LuArrowRight />
+                      </button>
+                    </Link>
+                  </div>
+                }
+              >
+                <div className="flex items-center gap-2 w-full md:w-auto">
+                  <div className="hidden sm:flex gap-2">
+                    <Link href="/auth/sign-up">
+                      <button className="py-2 px-6 rounded-full bg-green-500 text-white hover:bg-green-600 cursor-pointer transition">
+                        Get started
+                      </button>
+                    </Link>
+                    <Link href="/auth/login">
+                      <button className="py-2 px-6 rounded-full border border-gray-700 text-gray-700 hover:bg-gray-50 cursor-pointer transition">
+                        Login
+                      </button>
+                    </Link>
+                  </div>
+                  <div className="flex sm:hidden gap-2">
+                    <Link href="/auth/sign-up">
+                      <button className="h-10 w-10 flex items-center justify-center rounded-full bg-green-500 text-white hover:bg-green-600 cursor-pointer transition">
+                        <LuArrowRight />
+                      </button>
+                    </Link>
+                    <Link href="/auth/login">
+                      <button className="h-10 w-10 flex items-center justify-center rounded-full border border-gray-700 text-gray-700 hover:bg-gray-50 cursor-pointer transition">
+                        <LuBookUser />
+                      </button>
+                    </Link>
+                  </div>
+                </div>
+              </SessionCondition>
+            </Suspense>
+            <div className="md:flex-1 md:flex md:justify-center">
+              <ResponsiveNavbarLinks links={navbarLinks} />
+            </div>
           </div>
         </div>
         <div className="flex flex-col items-center gap-6">
-          <div className="flex gap-4">
+          <div className="flex flex-col items-center gap-4 md:flex-row">
             <div className="flex items-center">
               {heroFaces.map((item, index) => {
                 return (
@@ -93,45 +135,65 @@ export default function Home() {
                 );
               })}
             </div>
-            <div>
+            <div className="flex flex-col items-center md:items-start">
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((item) => {
                   return (
-                    <LuStar size={15} className="text-green-600" key={item} />
+                    <FaStar size={15} className="text-green-600" key={item} />
                   );
                 })}
               </div>
               <p className="text-gray-600">Used by 10,000+ users</p>
             </div>
           </div>
-          <h1 className="text-7xl font-semibold max-w-[900px] text-center">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold max-w-[900px] text-center">
             Land your dream job with{" "}
             <span className="bg-clip-text text-transparent bg-linear-to-r from-green-600 to-green-500">
               AI-powered
             </span>{" "}
             resumes.
           </h1>
-          <p className="text-[20px] max-w-[475px] text-center">
+          <p className="text-lg sm:text-xl max-w-[600px] text-center px-2">
             Create, edit and download professional resumes with AI-powered
             assistance.
           </p>
-          <div className="flex gap-4">
-            <Link href="/auth/sign-up">
-              <button className="py-3 rounded-full px-10 bg-green-500 hover:bg-green-600 border-2 border-white ring-1 ring-green-500 text-white transition cursor-pointer flex items-center gap-2">
-                Get started
-                <LuArrowRight />
-              </button>
-            </Link>
-            <button className="py-3 rounded-full px-10 hover:bg-green-50 transition cursor-pointer border border-gray-600 text-gray-600 flex items-center gap-2">
-              <LuVideo size={20} />
-              Try demo
-            </button>
-          </div>
-          <div className="mt-20 space-y-10">
+          <Suspense
+            fallback={
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                <div className="h-12 w-40 rounded-full bg-gray-200 animate-pulse" />
+                <div className="h-12 w-36 rounded-full bg-gray-200 animate-pulse" />
+              </div>
+            }
+          >
+            <SessionCondition
+              alternate={
+                <Link href="/app">
+                  <button className="py-3 rounded-full px-10 bg-green-500 hover:bg-green-600 border-2 border-white ring-1 ring-green-500 text-white transition cursor-pointer flex items-center gap-2">
+                    Go to Dashboard
+                    <LuArrowRight />
+                  </button>
+                </Link>
+              }
+            >
+              <div className="flex flex-col sm:flex-row gap-4 items-center">
+                <Link href="/auth/sign-up">
+                  <button className="py-3 rounded-full px-10 bg-green-500 hover:bg-green-600 border-2 border-white ring-1 ring-green-500 text-white transition cursor-pointer flex items-center gap-2">
+                    Get started
+                    <LuArrowRight />
+                  </button>
+                </Link>
+                <button className="py-3 rounded-full px-10 hover:bg-green-50 transition cursor-pointer border border-gray-600 text-gray-600 flex items-center gap-2">
+                  <LuVideo size={20} />
+                  Try demo
+                </button>
+              </div>
+            </SessionCondition>
+          </Suspense>
+          <div className="mt-20 space-y-10 w-full px-2 sm:px-0">
             <p className="text-gray-600 text-center">
               Trusting by leading brands, including
             </p>
-            <div className="flex items-center gap-20 flex-wrap">
+            <div className="flex items-center justify-center gap-10 md:gap-20 flex-wrap">
               {leadingBrands.map((item, index) => {
                 return (
                   <Image
@@ -145,7 +207,10 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div id="#features" className="flex flex-col items-center gap-10">
+        <div
+          id="features"
+          className="flex flex-col items-center gap-10 px-4 sm:px-0"
+        >
           <div className="flex flex-col items-center gap-6">
             <div className="text-green-600 flex items-center gap-2 rounded-full py-1.5 px-8 bg-green-100">
               <LuZap />
@@ -159,12 +224,19 @@ export default function Home() {
               minutes with intelligent AI-powered tools and features.
             </p>
           </div>
-          <div className="grid grid-cols-2 w-full items-center">
-            <Image src={GroupImage} alt="Group image" />
+          <div className="grid grid-cols-1 lg:grid-cols-2 w-full items-center gap-10">
+            <Image
+              src={GroupImage}
+              alt="Group image"
+              className="w-full h-auto"
+            />
             <Features />
           </div>
         </div>
-        <div id="#testimonials" className="flex flex-col items-center gap-10">
+        <div
+          id="testimonials"
+          className="flex flex-col items-center gap-10 px-4 sm:px-0"
+        >
           <div className="flex flex-col items-center gap-6">
             <div className="text-green-600 flex items-center gap-2 rounded-full py-1.5 px-8 bg-green-100">
               <LuBookUser />
@@ -182,28 +254,49 @@ export default function Home() {
           <MarqueeComponent />
         </div>
         <div
-          id="#contact"
+          id="contact"
           className="border-y border-dashed border-slate-200 w-full max-w-5xl mx-auto px-10 sm:px-16 mt-28"
         >
           <div className="flex flex-col md:flex-row text-center md:text-left items-center justify-between gap-8 px-3 md:px-10 border-x border-dashed border-slate-200 py-16 sm:py-20 -mt-10 -mb-10 w-full">
-            <p className="text-xl font-medium max-w-md text-slate-800">
+            <p className="text-xl md:text-2xl font-medium max-w-md text-slate-800">
               Build a Professional Resume That Helps You Stand Out and Get Hired
             </p>
-            <Link
-              href="/auth/login"
-              className="flex items-center gap-2 rounded py-3 px-8 bg-green-600 hover:bg-green-700 transition text-white"
+            <Suspense
+              fallback={
+                <div className="flex items-center gap-2 rounded py-3 px-8 bg-gray-200 animate-pulse">
+                  <div className="h-5 w-28 rounded-full bg-gray-300" />
+                  <div className="h-5 w-5 rounded-full bg-gray-300" />
+                </div>
+              }
             >
-              <span>Get Started</span>
-              <LuArrowRight />
-            </Link>
+              <SessionCondition
+                alternate={
+                  <Link
+                    href="/app"
+                    className="flex items-center gap-2 rounded py-3 px-8 bg-green-600 hover:bg-green-700 transition text-white"
+                  >
+                    <span>Dashboard</span>
+                    <LuArrowRight />
+                  </Link>
+                }
+              >
+                <Link
+                  href="/auth/login"
+                  className="flex items-center gap-2 rounded py-3 px-8 bg-green-600 hover:bg-green-700 transition text-white"
+                >
+                  <span>Get Started</span>
+                  <LuArrowRight />
+                </Link>
+              </SessionCondition>
+            </Suspense>
           </div>
         </div>
       </div>
       <div className="bg-linear-to-r via-green-100 flex justify-center w-full">
-        <div className="container py-10 w-full flex items-start justify-between">
-          <div className="flex gap-14 items-start">
+        <div className="container py-10 w-full flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex flex-col gap-6 sm:gap-0 sm:flex-row justify-between lg:gap-10 lg:justify-normal items-start">
             <Image src={Logo} alt="Resume builder logo" width={140} />
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 min-w-[140px]">
               <h1 className="font-semibold">Product</h1>
               <Link href="/" className="text-gray-600 text-sm">
                 Home
@@ -218,7 +311,7 @@ export default function Home() {
                 Affiliate
               </Link>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 min-w-[140px]">
               <h1 className="font-semibold">Resources</h1>
               <Link href="/" className="text-gray-600 text-sm">
                 Company
@@ -242,7 +335,7 @@ export default function Home() {
                 About
               </Link>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 min-w-[140px]">
               <h1 className="font-semibold">Legal</h1>
               <Link href="/" className="text-gray-600 text-sm">
                 Privacy
@@ -252,8 +345,8 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="flex flex-col items-end gap-6">
-            <p className="max-w-60 text-right text-gray-600 text-sm">
+          <div className="flex flex-col items-start lg:items-end gap-6 px-1">
+            <p className="max-w-60 text-left lg:text-right text-gray-600 text-sm">
               Making every customer feel valued—no matter the size of your
               audience.
             </p>
@@ -280,7 +373,7 @@ export default function Home() {
                 <LuYoutube size={20} />
               </Link>
             </div>
-            <p className="text-right text-gray-600 text-sm">
+            <p className="text-left lg:text-right text-gray-600 text-sm">
               © 2025 Resume Builder
             </p>
           </div>

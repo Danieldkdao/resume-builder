@@ -4,7 +4,6 @@ import { auth } from "@/lib/auth/auth";
 import type { Resume } from "@/lib/types";
 import { cacheTag } from "next/cache";
 import { headers } from "next/headers";
-import ResumeCard from "./builder/resume-card";
 import ListResumesClient from "./list-resumes-client";
 
 const fetchUserResumes = async (headers: Headers): Promise<Resume[]> => {

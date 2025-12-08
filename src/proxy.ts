@@ -1,13 +1,22 @@
 import { headers } from "next/headers";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { auth } from "./lib/auth/auth";
 
 export const proxy = async (request: NextRequest) => {
   const h = await headers();
   const session = await auth.api.getSession({ headers: h });
-  if(session == null) return NextResponse.redirect("http://localhost:3000/auth/login");
+  const url = request.nextUrl.clone();
+  const pathname = url.pathname;
+  if (pathname.includes("/auth")) {
+    if (session)
+      return NextResponse.redirect("http://localhost:3000/app");
+  }
+  if (pathname.includes("/app")) {
+    if (session == null)
+      return NextResponse.redirect("http://localhost:3000/auth/login");
+  }
 };
 
 export const config = {
-  matcher: "/app/:path*",
+  matcher: ["/app/:path*", "/auth/:path*"],
 };

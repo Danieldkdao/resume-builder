@@ -2,6 +2,7 @@
 
 import { authClient } from "@/lib/auth/auth-client";
 import { useRouter } from "next/navigation";
+import { FaSignOutAlt } from "react-icons/fa";
 
 const LogoutButton = () => {
   const router = useRouter();
@@ -12,9 +13,10 @@ const LogoutButton = () => {
         await authClient.signOut();
         router.push("/");
       }}
-      className="bg-gray-50 py-2 px-10 rounded-full cursor-pointer border border-gray-300"
+      className="bg-gray-50 p-2 md:px-10 rounded-full cursor-pointer border border-gray-300"
     >
-      Logout
+      <span className="hidden md:block">Logout</span>
+      <FaSignOutAlt className="md:hidden"/>
     </button>
   );
 };

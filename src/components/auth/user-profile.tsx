@@ -30,7 +30,7 @@ const UserProfile = async () => {
       ) : (
         <LuCircleUserRound size={30} />
       )}
-      <h1 className="text-lg font-medium">{session.user.name}</h1>
+      <h1 className="text-lg font-medium hidden md:block">{session.user.name}</h1>
     </div>
   );
 };
