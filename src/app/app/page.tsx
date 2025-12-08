@@ -5,7 +5,7 @@ import { Suspense } from "react";
 const ListResumesSkeleton = () => {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-      {Array.from({ length: 7 }).map((_, idx) => (
+      {Array.from({ length: 6 }).map((_, idx) => (
         <div
           key={idx}
           className="relative bg-linear-to-br from-green-100 to-green-300 rounded-lg border border-green-300 py-20 px-4 flex flex-col gap-3 items-center justify-center animate-pulse"
