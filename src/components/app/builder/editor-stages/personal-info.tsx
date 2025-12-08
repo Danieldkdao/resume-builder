@@ -15,7 +15,7 @@ const PersonalInfo1 = () => {
         </p>
       </div>
       <div className="flex flex-col items-start gap-4">
-        <div>
+        {/* <div>
           <label
             htmlFor="image"
             className="flex items-center gap-2 cursor-pointer"
@@ -26,7 +26,7 @@ const PersonalInfo1 = () => {
             <p className="text-gray-600 font-medium">Upload User Image</p>
           </label>
           <input type="file" id="image" accept="image/*" className="hidden" />
-        </div>
+        </div> */}
         {/* Full Name */}
         <div className="w-full space-y-2">
           <label
