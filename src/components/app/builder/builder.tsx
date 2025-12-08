@@ -28,16 +28,20 @@ const Builder = () => {
       } finally {
         setLoading(false);
       }
-    }
+    };
     getSetResume();
   }, [id]);
 
   if (loading) {
     return (
       <div className="w-full h-full flex items-center justify-center">
-        <LoadingSpinner color="border-gray-500" thickness="border-2" size="size-10" />
+        <LoadingSpinner
+          color="border-gray-500"
+          thickness="border-2"
+          size="size-10"
+        />
       </div>
-    )
+    );
   }
 
   if (error) {
@@ -78,9 +82,8 @@ const Builder = () => {
     );
   }
 
-
   return (
-    <div className="lg:grid lg:grid-cols-12 items-start gap-8 w-full">
+    <div className="lg:grid lg:grid-cols-12 items-start gap-8 space-y-8 w-full">
       <ResumeEditor />
       <Resume />
     </div>

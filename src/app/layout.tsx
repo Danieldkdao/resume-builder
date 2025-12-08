@@ -3,6 +3,7 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { ResumeContextProvider } from "@/hooks/useResume";
+import { ModalContextProvider } from "@/hooks/useModal";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -22,7 +23,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${outfit.className} ${outfit.variable}`}>
-        <ResumeContextProvider>{children}</ResumeContextProvider>
+        <ModalContextProvider>
+          <ResumeContextProvider>{children}</ResumeContextProvider>
+        </ModalContextProvider>
         <Toaster position="top-center" />
       </body>
     </html>

@@ -66,7 +66,7 @@ const ResumeSchema = new Schema<ResumeSchemaType>(
       type: String,
       required: true,
       enum: accentColors.map((item) => item.value),
-      default: "#10B981",
+      default: "#3B82F6",
     },
     projects: { type: [ProjectSchema], default: [] },
   },

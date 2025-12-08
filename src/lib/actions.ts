@@ -5,17 +5,21 @@ import type { Resume } from "./types";
 import { auth } from "./auth/auth";
 import resumeModel from "@/db/schemas/resumeModel";
 import mongoose from "mongoose";
-import { cacheTag } from "next/cache";
 import { connectDB } from "@/db/db";
+import { updateTag } from "next/cache";
 
 export const fetchResume = async (id: string) => {
-  "use cache";
-  cacheTag("resumes", `resume-${id}`);
+  const h = await headers();
+  const session = await auth.api.getSession({ headers: h });
+  if (!session) return null;
   await connectDB();
   const validIdChecker = mongoose.Types.ObjectId;
   if (!validIdChecker.isValid(id)) return null;
   try {
-    const resume = await resumeModel.findById(id);
+    const resume = await resumeModel.findOne({
+      _id: id,
+      userId: session.user.id,
+    });
     return JSON.parse(JSON.stringify(resume));
   } catch (error) {
     console.error(error);
@@ -53,6 +57,7 @@ export const createNewResumeAction = async (title: string) => {
     await connectDB();
     const resume = await resumeModel.create(newResume);
     if (!resume) throw new Error("No resume created.");
+    updateTag(`resumes-${session.user.id}`);
     return {
       success: true,
       message: "Resume created successfully!",
@@ -73,5 +78,63 @@ export const saveResumeChangesAction = async (resume: Resume | null) => {
   } catch (error) {
     console.error(error);
     return { success: false, message: "Failed to save changes." };
+  }
+};
+
+export const togglePublicAction = async (id: string, newState: boolean) => {
+  try {
+    const h = await headers();
+    const session = await auth.api.getSession({ headers: h });
+    if (!session) return { success: false, message: "Unauthorized." };
+    const response = await resumeModel.findOneAndUpdate(
+      { _id: id, userId: session.user.id },
+      { $set: { public: newState } }
+    );
+    if (response == null)
+      return { success: false, message: "Resume not found." };
+    return { success: true, message: "Saved successfully!" };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to toggle public view." };
+  }
+};
+
+export const deleteResumeAction = async (id: string) => {
+  try {
+    const h = await headers();
+    const session = await auth.api.getSession({ headers: h });
+    if (!session) return { success: false, message: "Unauthorized." };
+    const response = await resumeModel.findOneAndDelete({
+      _id: id,
+      userId: session.user.id,
+    });
+    if (response == null)
+      return { success: false, message: "Resume not found." };
+    updateTag(`resumes-${session.user.id}`);
+    return { success: true, message: "Resume deleted successfully!" };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to delete resume." };
+  }
+};
+
+export const updateResumeTitleAction = async (id: string, newTitle: string) => {
+  try {
+    const h = await headers();
+    const session = await auth.api.getSession({ headers: h });
+    if (!session) return { success: false, message: "Unauthorized." };
+    const response = await resumeModel.findOneAndUpdate(
+      { _id: id, userId: session.user.id },
+      {
+        title: newTitle,
+      }
+    );
+    if (response == null)
+      return { success: false, message: "No resume found." };
+    updateTag(`resumes-${session.user.id}`);
+    return { success: true, message: "Title updated successfully!" };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to update resume title." };
   }
 };
