@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# [Resume Builder](https://resume.danieldkdao.com)
+
+## Overview
+
+Resume Builder is a full-stack application for creating, customizing, managing, and sharing professional resumes. It includes a guided editor, live preview, multiple templates, and browser-based PDF downloads.
+
+## Features
+
+- Create and manage multiple resumes
+- Add personal information, summaries, work experience, education, projects, and skills
+- Preview changes while editing
+- Choose from four resume templates
+- Customize resume accent colors
+- Rename and delete saved resumes
+- Make resumes public or private
+- Share public resumes with a link
+- Download resumes using the browser’s print-to-PDF feature
+- Sign in with email/password or GitHub
+- Protect authentication routes with Arcjet rate limiting, bot detection, and email validation
+
+## Tech Stack
+
+- Next.js 16, React 19, and TypeScript
+- Tailwind CSS
+- MongoDB with Mongoose
+- Better Auth
+- Arcjet
+- React Hook Form and Zod
+- NPM
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Danieldkdao/resume-builder.git
+cd resume-builder
+npm install
+```
+
+### 2. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```text
+# MongoDB
+DATABASE_URL=
+
+# Better Auth
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=
+
+# GitHub OAuth
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+# Arcjet
+ARCJET_KEY=
+```
+
+`DATABASE_URL` should contain a valid MongoDB connection string.
+
+For GitHub authentication, create an OAuth application and use this local callback URL:
+
+```text
+http://localhost:3000/api/auth/callback/github
+```
+
+### 3. Run the Application
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev
+```
 
-## Learn More
+Starts the development server.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Creates a production build.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+Runs the production build.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Runs ESLint.
+
+## How to Use
+
+1. Create an account or sign in.
+2. Open the dashboard and create a resume.
+3. Complete each section in the resume editor.
+4. Select a template and accent color.
+5. Save your changes.
+6. Make the resume public if you want to share it.
+7. Use the download button to print or save it as a PDF.
+
+## License
+
+This project is licensed under the MIT License.
